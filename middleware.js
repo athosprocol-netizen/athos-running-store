@@ -33,6 +33,20 @@ function formatDate(dateStr) {
   } catch { return dateStr; }
 }
 
+// Start of "today" in Colombia (UTC-5, no DST), as an ISO string.
+// Events are upcoming by date, not by their stored status, which is never
+// updated after the race.
+function startOfTodayColombiaISO() {
+  const offsetMs = 5 * 60 * 60 * 1000;
+  const d = new Date(Date.now() - offsetMs);
+  d.setUTCHours(0, 0, 0, 0);
+  return new Date(d.getTime() + offsetMs).toISOString();
+}
+
+function isUpcoming(e, cutoffIso = startOfTodayColombiaISO()) {
+  return e.status !== 'past' && !!e.date && new Date(e.date).getTime() >= new Date(cutoffIso).getTime();
+}
+
 // ── Shared fetch helper ──────────────────────────────────────────────────────
 async function fetchSupabase(path) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -124,8 +138,11 @@ function generateEventsListHTML(events = []) {
   const desc = 'Encuentra todos los eventos, carreras y maratones de running en Colombia. Inscríbete en los mejores eventos de running con ATHOS Running Store.';
   const img = `${SITE_URL}/screen.png`;
 
-  const upcomingEvents = events.filter(e => e.status !== 'past');
-  const pastEvents = events.filter(e => e.status === 'past');
+  const cutoff = startOfTodayColombiaISO();
+  const upcomingEvents = events
+    .filter(e => isUpcoming(e, cutoff))
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+  const pastEvents = events.filter(e => !isUpcoming(e, cutoff));
 
   const eventListSchema = JSON.stringify({
     '@context': 'https://schema.org',
@@ -453,16 +470,18 @@ export default async function middleware(request) {
     // ── Home page: / ──────────────────────────────────────────────────────
     if (pathname === '/' || pathname === '') {
       const [events, products] = await Promise.all([
-        fetchSupabase('events?select=slug,title,date,city,status&order=date.asc&limit=12'),
+        fetchSupabase(`events?select=slug,title,date,city,status&date=gte.${encodeURIComponent(startOfTodayColombiaISO())}&order=date.asc&limit=12`),
         fetchSupabase('products?select=slug,name,price&limit=12'),
       ]);
-      const upcomingEvents = (events || []).filter(e => e.status !== 'past');
+      const upcomingEvents = (events || []).filter(e => isUpcoming(e));
       return botResponse(generateHomeHTML({ upcomingEvents, featuredProducts: products || [] }));
     }
 
     // ── Events listing: /eventos ──────────────────────────────────────────
     if (pathname === '/eventos') {
-      const events = await fetchSupabase('events?select=slug,title,date,city,status&order=date.asc&limit=100');
+      // Newest first, so upcoming and recent races fit in the limit; the list
+      // function re-sorts upcoming ones ascending.
+      const events = await fetchSupabase('events?select=slug,title,date,city,status&order=date.desc&limit=100');
       return botResponse(generateEventsListHTML(events || []));
     }
 

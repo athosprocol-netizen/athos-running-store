@@ -109,8 +109,15 @@ export const Home = () => {
                         link: b.link
                     }));
 
-                    // Filter featured events
-                    const featuredEvents = events.filter(e => e.status === 'upcoming' && e.isFeatured).map(e => ({
+                    // Filter featured events: only those not yet held (by date, not by the stored status,
+                    // which is never updated after the race and left expired events on the home page)
+                    const startOfToday = new Date();
+                    startOfToday.setHours(0, 0, 0, 0);
+                    const featuredEvents = events.filter(e =>
+                        e.isFeatured &&
+                        e.status !== 'past' &&
+                        new Date(e.date).getTime() >= startOfToday.getTime()
+                    ).map(e => ({
                         id: e.id,
                         type: 'event' as const,
                         title: e.title,
