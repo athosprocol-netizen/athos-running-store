@@ -91,7 +91,7 @@ export const Marcas = () => {
 
       {/* Grid Section */}
       <section className="w-full max-w-[1400px] px-6 pb-24">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-[1100px] mx-auto">
           {BRANDS.map((brand) => (
             <a 
               key={brand.id}
