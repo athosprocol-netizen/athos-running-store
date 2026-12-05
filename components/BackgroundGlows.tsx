@@ -1,24 +1,19 @@
 import React from 'react';
 
+// Fondo con los mismos resplandores (naranja arriba a la izquierda, gris abajo a la derecha), pero hecho con
+// degradados radiales quietos. Antes eran círculos con blur de 120-150 px, mix-blend y animación de pulso:
+// el navegador tenía que repintarlos sin parar y en celulares sencillos la página tardaba en verse nítida.
 export const BackgroundGlows = () => {
     return (
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden h-screen w-screen">
-            {/* Top Left Deep Orange Glow */}
-            <div
-                className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] rounded-full bg-athos-orange/10 blur-[120px] mix-blend-multiply opacity-70 animate-pulse-slow"
-                style={{ animationDuration: '8s' }}
-            />
-
-            {/* Bottom Right Dark/Black Glow for contrast */}
-            <div
-                className="absolute -bottom-[20%] -right-[10%] w-[70vw] h-[70vw] max-w-[1000px] max-h-[1000px] rounded-full bg-gray-400/10 blur-[150px] mix-blend-multiply opacity-50 animate-pulse-slow"
-                style={{ animationDuration: '12s', animationDelay: '2s' }}
-            />
-
-            {/* Center Subtle Highlight */}
-            <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] rounded-full bg-athos-orange/5 blur-[100px] mix-blend-overlay opacity-60"
-            />
-        </div>
+        <div
+            className="fixed inset-0 z-0 pointer-events-none"
+            style={{
+                background: [
+                    'radial-gradient(ellipse 55% 55% at 10% 0%, rgba(255, 77, 0, 0.09), transparent 70%)',
+                    'radial-gradient(ellipse 60% 60% at 95% 100%, rgba(156, 163, 175, 0.10), transparent 70%)',
+                    'radial-gradient(circle 30vw at 50% 50%, rgba(255, 77, 0, 0.03), transparent 70%)',
+                ].join(', '),
+            }}
+        />
     );
 };

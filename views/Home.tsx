@@ -12,6 +12,7 @@ export const Home = () => {
     const [startX, setStartX] = useState(0);
     const [scrollLeft, setScrollLeft] = useState(0);
     const [isDragging, setIsDragging] = useState(false); // To distinguish click from drag
+    const [activeSlide, setActiveSlide] = useState(0);
 
     const categories = [
         { id: 'shoes', label: 'Calzado', icon: Footprints },
@@ -94,7 +95,7 @@ export const Home = () => {
             {/* Hero Spacer */}
             <div className="hidden md:block h-6"></div>
 
-            <div className="max-w-[1400px] mx-auto md:px-10">
+            <div className="w-full max-w-[1400px] mx-auto md:px-10">
                 {(() => {
                     // Filter active banners
                     const activeBanners = banners.filter(b => b.isActive).map(b => ({
@@ -151,13 +152,19 @@ export const Home = () => {
                             <div
                                 ref={sliderRef}
                                 {...dragHandlers}
+                                onScroll={(e) => {
+                                    const el = e.currentTarget;
+                                    const first = el.firstElementChild as HTMLElement | null;
+                                    const step = first ? first.offsetWidth + 16 : el.clientWidth;
+                                    setActiveSlide(Math.min(heroItems.length - 1, Math.round(el.scrollLeft / step)));
+                                }}
                                 className={`w-full max-w-[100vw] overflow-x-auto flex gap-4 md:gap-6 ${isDown ? 'cursor-grabbing' : 'cursor-grab'} px-4 md:px-0.5`}
                                 style={{ WebkitOverflowScrolling: 'touch', scrollBehavior: isDragging ? 'auto' : 'smooth', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                             >
                                 {heroItems.map((item, index) => (
                                     <div
                                         key={item.id}
-                                        className="shrink-0 w-[82vw] md:w-[750px] lg:w-[800px] relative select-none snap-center md:snap-align-none"
+                                        className={`shrink-0 ${heroItems.length === 1 ? 'w-[calc(100vw-2rem)] md:w-full' : 'w-[82vw] md:w-[750px] lg:w-[800px]'} relative select-none snap-center md:snap-align-none`}
                                         onClick={() => handleItemClick(() => {
                                             if (item.type === 'event') selectEvent(item.id);
                                             else if (item.link) setView(item.link as any);
@@ -167,7 +174,7 @@ export const Home = () => {
                                             className={`rounded-[20px] md:rounded-[40px] p-5 md:p-10 lg:p-12 h-[150px] sm:h-[170px] md:h-[380px] lg:h-[400px] relative overflow-hidden flex items-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] group border hover:shadow-xl transition-all ${index % 2 !== 0 && (!item.gradientColors || item.gradientColors.length === 0) ? 'border-gray-200 bg-gray-100' : 'border-transparent'}`}
                                             style={item.gradientColors && item.gradientColors.length > 0 ? { background: `linear-gradient(135deg, ${item.gradientColors.join(', ')})` } : { background: 'linear-gradient(135deg, #c13500 0%, #ff6a1a 60%, #ff9a50 100%)' }}
                                         >
-                                            <div className="relative z-10 w-[68%] md:w-[60%] pointer-events-none flex flex-col justify-center h-full">
+                                            <div className={`relative z-10 w-[68%] ${item.type === 'banner' && item.image ? 'md:w-[46%]' : 'md:w-[60%]'} pointer-events-none flex flex-col justify-center h-full`}>
                                                 <span className={`${index % 2 === 0 || (item.gradientColors && item.gradientColors.length > 0) ? 'text-white/80' : 'text-gray-500'} font-bold uppercase tracking-widest text-[8px] md:text-sm mb-1.5 md:mb-3 block`}>
                                                     {item.type === 'event' ? 'Evento Destacado' : (item.subtitle || '')}
                                                 </span>
@@ -209,29 +216,93 @@ export const Home = () => {
                                                     </span>
                                                 </div>
                                             </div>
-                                            <img
-                                                src={item.image || "/imagen_bordes_difuminados.png"}
-                                                className="absolute -right-4 md:-right-12 -bottom-8 sm:-bottom-12 md:-bottom-28 w-[50%] md:w-[60%] h-[120%] object-cover object-top rotate-[-5deg] drop-shadow-xl z-0 pointer-events-none opacity-90"
-                                                style={{ clipPath: 'polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)', borderRadius: '40px', maskImage: 'radial-gradient(ellipse 90% 90% at 50% 50%, black 50%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 90% 90% at 50% 50%, black 50%, transparent 100%)' }}
-                                                alt={item.title || ''}
-                                            />
+                                            {item.type === 'banner' && item.image ? (
+                                                // Los banners suelen ser carteles con texto propio: se muestran completos, anclados a la derecha
+                                                // y solo difuminados por el borde izquierdo, para no cortar títulos ni fechas
+                                                <img
+                                                    src={item.image}
+                                                    className="absolute right-0 top-0 h-full w-[55%] md:w-[52%] object-cover object-right z-0 pointer-events-none"
+                                                    style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 22%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 22%)' }}
+                                                    alt={item.title || ''}
+                                                />
+                                            ) : (
+                                                <img
+                                                    src={item.image || "/imagen_bordes_difuminados.png"}
+                                                    className="absolute -right-4 md:-right-12 -bottom-8 sm:-bottom-12 md:-bottom-28 w-[50%] md:w-[60%] h-[120%] object-cover object-top rotate-[-5deg] drop-shadow-xl z-0 pointer-events-none opacity-90"
+                                                    style={{ clipPath: 'polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)', borderRadius: '40px', maskImage: 'radial-gradient(ellipse 90% 90% at 50% 50%, black 50%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 90% 90% at 50% 50%, black 50%, transparent 100%)' }}
+                                                    alt={item.title || ''}
+                                                />
+                                            )}
                                             <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 w-32 h-32 md:w-96 md:h-96 bg-white/10 rounded-full blur-[60px] md:blur-[100px] opacity-30 pointer-events-none"></div>
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
-                            {/* Dots Indicator */}
-                            <div className="flex justify-center gap-2 mt-4 md:mt-8">
-                                <div className={`w-6 h-1.5 rounded-full transition-all ${scrollLeft < 200 ? 'bg-athos-orange w-8' : 'bg-gray-300'}`}></div>
-                                <div className={`w-1.5 h-1.5 rounded-full transition-all ${scrollLeft >= 200 ? 'bg-athos-orange w-8' : 'bg-gray-300'}`}></div>
-                            </div>
+                            {/* Indicador: un punto por elemento, oculto si solo hay uno */}
+                            {heroItems.length > 1 && (
+                                <div className="flex justify-center gap-2 mt-4 md:mt-8">
+                                    {heroItems.map((item, i) => (
+                                        <div key={item.id} className={`h-1.5 rounded-full transition-all ${i === activeSlide ? 'bg-athos-orange w-8' : 'bg-gray-300 w-1.5'}`}></div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     )
                 })()}
 
+                {/* 3. PRÓXIMAS CARRERAS: las 4 más cercanas desde hoy */}
+                {(() => {
+                    const hoy = new Date();
+                    hoy.setHours(0, 0, 0, 0);
+                    const proximas = events
+                        .filter(e => e.status !== 'past' && new Date(e.date).getTime() >= hoy.getTime())
+                        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+                        .slice(0, 4);
+                    if (proximas.length === 0) return null;
+                    return (
+                        <section className="mt-8 md:mt-14 px-3 md:px-0 w-full">
+                            <div className="flex items-end justify-between mb-3 md:mb-5 px-1">
+                                <h2 className="text-lg md:text-3xl font-black italic uppercase tracking-tight text-athos-black">
+                                    Próximas <span className="text-athos-orange">carreras</span>
+                                </h2>
+                                <button onClick={() => setView('events')} className="flex items-center gap-1 text-[10px] md:text-xs font-black uppercase tracking-widest text-gray-500 hover:text-athos-orange transition-colors">
+                                    Ver calendario <ArrowRight size={14} />
+                                </button>
+                            </div>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-6">
+                                {proximas.map(ev => {
+                                    const f = new Date(ev.date);
+                                    return (
+                                        <button
+                                            key={ev.id}
+                                            onClick={() => selectEvent(ev.id)}
+                                            className="text-left bg-white rounded-[16px] md:rounded-[24px] border border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)] overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg group"
+                                        >
+                                            <div className="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+                                                {ev.image && <img src={ev.image} alt={ev.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
+                                                <div className="absolute top-2 left-2 bg-white rounded-lg md:rounded-xl px-2 py-1 md:px-3 md:py-1.5 text-center shadow-md leading-none">
+                                                    <span className="block text-[8px] md:text-[10px] font-black uppercase text-athos-orange">{f.toLocaleDateString('es-CO', { month: 'short' }).replace('.', '')}</span>
+                                                    <span className="block text-sm md:text-xl font-black text-athos-black">{f.getDate()}</span>
+                                                </div>
+                                            </div>
+                                            <div className="p-2.5 md:p-4">
+                                                <h3 className="font-black text-[11px] md:text-sm uppercase leading-tight text-athos-black line-clamp-2 min-h-[2.4em]">{ev.title}</h3>
+                                                <p className="text-[10px] md:text-xs font-bold text-gray-400 mt-1 truncate">{ev.city}</p>
+                                            </div>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </section>
+                    );
+                })()}
+
                 {/* 4. NEW ARRIVALS (Strict Dimensions 2 Columns Mobile, Max 8 Items) */}
                 <div className="mt-6 md:mt-12 px-3 md:px-0 mb-8 max-w-[100vw] overflow-hidden md:max-w-[1400px] mx-auto">
+                    <h2 className="text-lg md:text-3xl font-black italic uppercase tracking-tight text-athos-black mb-3 md:mb-5 px-1">
+                        Lo nuevo en la <span className="text-athos-orange">tienda</span>
+                    </h2>
                     <div className="flex flex-wrap justify-between pb-4">
                         {displayProducts.slice(0, 8).map((product) => {
                             const isWishlisted = user?.wishlist.includes(product.id);
@@ -254,13 +325,16 @@ export const Home = () => {
 
                                     {/* Info */}
                                     <div className="w-full px-0.5 flex flex-col justify-between flex-1 overflow-hidden mt-0.5">
-                                        <h4 className="font-bold text-athos-black text-[10px] sm:text-[11px] md:text-sm uppercase tracking-tight leading-[1.15] truncate w-full mb-1">{product.name}</h4>
+                                        <h4 className="font-bold text-athos-black text-[10px] sm:text-[11px] md:text-sm uppercase tracking-tight leading-[1.15] line-clamp-2 min-h-[2.3em] w-full mb-1" title={product.name}>{product.name}</h4>
                                         <div className="flex justify-between items-end mt-auto w-full pt-1 border-t border-gray-50">
                                             <span className="font-black text-[11px] sm:text-[13px] md:text-lg text-athos-black whitespace-nowrap leading-none">${product.price.toLocaleString('es-CO')}</span>
-                                            <div className="flex items-center gap-0.5 border border-gray-100 px-1 py-0.5 rounded-sm bg-gray-50 shrink-0 ml-1">
-                                                <Star size={6} className="fill-athos-orange text-athos-orange" />
-                                                <span className="text-[8px] font-bold text-gray-400 leading-none">{product.rating}</span>
-                                            </div>
+                                            {/* La calificación solo se muestra cuando existe: "★ 0" hacía ver el producto como poco vendido */}
+                                            {product.rating > 0 && (
+                                                <div className="flex items-center gap-0.5 border border-gray-100 px-1 py-0.5 rounded-sm bg-gray-50 shrink-0 ml-1">
+                                                    <Star size={6} className="fill-athos-orange text-athos-orange" />
+                                                    <span className="text-[8px] font-bold text-gray-400 leading-none">{product.rating}</span>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>

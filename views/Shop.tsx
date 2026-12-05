@@ -237,16 +237,18 @@ export const Shop = () => {
                                         </div>
 
                                         <div>
-                                            <h4 className="font-black text-athos-black text-sm md:text-base leading-tight mb-1 truncate">{product.name}</h4>
+                                            <h4 className="font-black text-athos-black text-sm md:text-base leading-tight mb-1 line-clamp-2 min-h-[2.5em]" title={product.name}>{product.name}</h4>
                                             <p className="text-xs text-gray-400 font-bold mb-3 uppercase truncate">{product.category}</p>
 
                                             <div className="flex justify-between items-end">
                                                 <div>
                                                     <span className="block text-lg font-black text-athos-black">${product.price.toLocaleString('es-CO')}</span>
-                                                    <div className="flex items-center gap-1 mt-0.5">
-                                                        <Star size={10} className="fill-yellow-400 text-yellow-400" />
-                                                        <span className="text-[10px] font-bold text-gray-400">{product.rating}</span>
-                                                    </div>
+                                                    {product.rating > 0 && (
+                                                        <div className="flex items-center gap-1 mt-0.5">
+                                                            <Star size={10} className="fill-yellow-400 text-yellow-400" />
+                                                            <span className="text-[10px] font-bold text-gray-400">{product.rating}</span>
+                                                        </div>
+                                                    )}
                                                 </div>
                                                 <button
                                                     onClick={(e) => handleQuickAdd(e, product)}

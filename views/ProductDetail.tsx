@@ -349,8 +349,14 @@ export const ProductDetail = () => {
 
                     <div className="flex items-center gap-3 mb-6 bg-gray-50 w-fit px-3 py-1.5 rounded-lg">
                         {renderStars(product.rating, 18)}
-                        <span className="text-sm font-bold text-athos-black">{product.rating}</span>
-                        <span className="text-xs text-gray-400 font-medium border-l border-gray-300 pl-3">({product.reviewsCount} reseñas)</span>
+                        {product.rating > 0 ? (
+                            <>
+                                <span className="text-sm font-bold text-athos-black">{product.rating}</span>
+                                <span className="text-xs text-gray-400 font-medium border-l border-gray-300 pl-3">({product.reviewsCount} reseñas)</span>
+                            </>
+                        ) : (
+                            <span className="text-xs text-gray-400 font-medium">Sé el primero en opinar</span>
+                        )}
                     </div>
 
                     {/* Stock & Shipping Info */}
