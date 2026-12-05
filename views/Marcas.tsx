@@ -42,15 +42,8 @@ const BRANDS = [
     id: 'cronista-del-asfalto',
     name: 'Cronista del Asfalto',
     logo: '/cronista-del-asfalto-logo.png',
-    url: '', // aún no tiene página: la tarjeta se muestra sin enlace hasta poner uno aquí
+    url: 'https://www.youtube.com/@cronistadelasfalto', // canal de YouTube (aún no tiene página web)
     color: 'from-stone-200 to-emerald-50'
-  },
-  {
-    id: 'athosrun',
-    name: 'Athos Run',
-    logo: '/ATHOSLOGO1.png',
-    url: 'https://www.athosrun.co/',
-    color: 'from-orange-100 to-red-50'
   }
 ];
 
