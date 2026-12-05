@@ -7,7 +7,6 @@ import emailjs from '@emailjs/browser';
 export const Footer = () => {
     const { setView } = useApp();
     const [visitorCount, setVisitorCount] = useState<number | null>(null);
-    const [activeUsers, setActiveUsers] = useState(24);
     const [newsletterEmail, setNewsletterEmail] = useState('');
     const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
@@ -45,21 +44,10 @@ export const Footer = () => {
     useEffect(() => {
         registerVisit().then(() => {
             getUniqueVisitorCount().then(count => {
-                setVisitorCount(count > 0 ? (12450 + count) : 12450); // Sumamos count real al fallback initial
+                // Solo visitas reales registradas en page_visits; si la consulta falla (0), no se muestra nada
+                setVisitorCount(count > 0 ? count : null);
             });
         });
-
-        // Simulate active users for the "real-time" indicator
-        setActiveUsers(Math.floor(Math.random() * 15) + 18);
-        const interval = setInterval(() => {
-            setActiveUsers(prev => {
-                const change = Math.random() > 0.5 ? 1 : -1;
-                const next = prev + change;
-                return next < 12 ? 12 : (next > 50 ? 50 : next);
-            });
-        }, 6500);
-        
-        return () => clearInterval(interval);
     }, []);
 
     const socialLinks = [
@@ -109,22 +97,11 @@ export const Footer = () => {
                             {/* Visitor Counters */}
                             {visitorCount !== null && (
                                 <div className="flex flex-col gap-2 mt-2">
-                                    {/* Real-time Indicator */}
-                                    <div className="bg-gray-900/80 border border-gray-800 rounded-full px-4 py-2 flex items-center justify-center gap-2 shadow-lg group hover:border-athos-orange/50 transition-colors self-center min-w-[180px]">
-                                        <div className="relative flex h-2 w-2">
-                                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-athos-orange opacity-75"></span>
-                                          <span className="relative inline-flex rounded-full h-2 w-2 bg-athos-orange"></span>
-                                        </div>
-                                        <span className="text-sm font-black text-white tracking-wider flex items-center gap-1">
-                                            {activeUsers} <span className="text-gray-400 font-bold text-xs">EN LÍNEA</span>
-                                        </span>
-                                    </div>
-                                    
-                                    {/* Total Visits Indicator */}
+                                    {/* Total Visits Indicator (visitas reales) */}
                                     <div className="flex items-center justify-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity self-center">
                                         <Eye size={12} className="text-gray-500" />
                                         <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase">
-                                            {visitorCount.toLocaleString()} Histórico
+                                            {visitorCount.toLocaleString('es-CO')} visitas
                                         </span>
                                     </div>
                                 </div>
@@ -239,22 +216,11 @@ export const Footer = () => {
                         {/* Visitor Counters Mobile */}
                         {visitorCount !== null && (
                             <div className="flex flex-col gap-2 items-center mt-2">
-                                {/* Real-time Indicator Mobile */}
-                                <div className="bg-gray-900/80 border border-gray-800 rounded-full px-5 py-2.5 flex items-center gap-2 shadow-inner">
-                                    <div className="relative flex h-2 w-2">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-athos-orange opacity-75"></span>
-                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-athos-orange"></span>
-                                    </div>
-                                    <span className="text-sm font-black text-white tracking-widest flex items-center gap-1.5">
-                                        {activeUsers} <span className="text-gray-400 font-bold text-[10px]">EN LÍNEA</span>
-                                    </span>
-                                </div>
-                                
-                                {/* Total Visits Indicator */}
+                                {/* Total Visits Indicator (visitas reales) */}
                                 <div className="flex items-center justify-center gap-1.5 mt-1 opacity-70">
                                     <Eye size={12} className="text-gray-500" />
                                     <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase">
-                                        {visitorCount.toLocaleString()} Histórico
+                                        {visitorCount.toLocaleString('es-CO')} visitas
                                     </span>
                                 </div>
                             </div>
