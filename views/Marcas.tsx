@@ -32,6 +32,20 @@ const BRANDS = [
     color: 'from-gray-100 to-gray-50'
   },
   {
+    id: 'katepin',
+    name: 'KatePin',
+    logo: 'https://www.katepin.com/img/logo1.png',
+    url: 'https://www.katepin.com/',
+    color: 'from-pink-100 to-rose-50'
+  },
+  {
+    id: 'cronista-del-asfalto',
+    name: 'Cronista del Asfalto',
+    logo: '/cronista-del-asfalto-logo.png',
+    url: '', // aún no tiene página: la tarjeta se muestra sin enlace hasta poner uno aquí
+    color: 'from-stone-200 to-emerald-50'
+  },
+  {
     id: 'athosrun',
     name: 'Athos Run',
     logo: '/ATHOSLOGO1.png',
@@ -45,13 +59,13 @@ export const Marcas = () => {
 
   useEffect(() => {
     // SEO: Update Title and Meta
-    document.title = "Nuestras Marcas | ATHOS Running Store";
+    document.title = "Marcas Aliadas | ATHOS Running Store";
     
     const metaDesc = document.querySelector('meta[name="description"]');
     const originalDesc = metaDesc?.getAttribute('content');
     
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Conoce nuestra red de marcas aliadas y proyectos asociados: Tanuki Den, Kimezu, E-Medical, Zona Running y Athos Run. La élite del running en Colombia.');
+      metaDesc.setAttribute('content', 'Conoce las marcas aliadas de ATHOS: Tanuki Den, Kimezu, E-Medical, Zona Running, KatePin y Cronista del Asfalto.');
     }
 
     window.scrollTo(0, 0);
@@ -70,13 +84,13 @@ export const Marcas = () => {
       <section className="w-full max-w-[1400px] px-6 py-12 md:py-24 text-center">
         
         <h1 className="text-4xl md:text-7xl font-black italic tracking-tighter mb-4 uppercase text-athos-black">
-          Nuestras <span className="text-athos-orange">Marcas</span>
+          Marcas <span className="text-athos-orange">Aliadas</span>
         </h1>
         
         <div className="flex items-center justify-center gap-4 md:gap-8 max-w-2xl mx-auto">
           <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-athos-orange/30"></div>
           <p className="text-[10px] md:text-sm font-bold text-athos-muted uppercase tracking-widest whitespace-nowrap">
-            Conoce nuestra red de proyectos y tiendas asociadas
+            Proyectos y tiendas que caminan con nosotros
           </p>
           <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-athos-orange/30"></div>
         </div>
@@ -84,14 +98,15 @@ export const Marcas = () => {
 
       {/* Grid Section */}
       <section className="w-full max-w-[1400px] px-6 pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
           {BRANDS.map((brand) => (
             <a 
               key={brand.id}
-              href={brand.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative bg-white border border-athos-border rounded-[24px] p-8 aspect-[16/10] flex flex-col items-center justify-center transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] overflow-hidden"
+              href={brand.url || undefined}
+              target={brand.url ? '_blank' : undefined}
+              rel={brand.url ? 'noopener noreferrer' : undefined}
+              title={brand.url ? brand.name : `${brand.name} (próximamente)`}
+              className="group relative cursor-pointer bg-white border border-athos-border rounded-[24px] p-5 md:p-8 aspect-[16/10] flex flex-col items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,77,0,0.15)] overflow-hidden"
             >
               {/* Background Glow */}
               <div className={`absolute inset-0 bg-gradient-to-br ${brand.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
@@ -102,13 +117,13 @@ export const Marcas = () => {
                   <img 
                     src={brand.logo} 
                     alt={`${brand.name} Logo - Aliado de ATHOS`} 
-                    className="max-w-full max-h-[120px] object-contain grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="max-w-full max-h-[90px] md:max-h-[120px] object-contain transition-all duration-300 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]"
                   />
                 </div>
               </div>
               
               {/* Border Glow Effect */}
-              <div className="absolute inset-0 rounded-[24px] border-2 border-transparent group-hover:border-athos-orange/20 transition-all duration-500"></div>
+              <div className="absolute inset-0 rounded-[24px] border-2 border-transparent group-hover:border-athos-orange/60 transition-all duration-300"></div>
             </a>
           ))}
         </div>
