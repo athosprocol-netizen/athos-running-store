@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ATHOS Running Store — athosrun.co
 
-# Run and deploy your AI Studio app
+Tienda de running y directorio de eventos de running en Colombia.
 
-This contains everything you need to run your app locally.
+- SPA con Vite + React 19 + TypeScript, publicada en Vercel desde `main`.
+- Datos en Supabase (`beiatvntfbmdafhjpwyn`): productos, eventos, banners, reseñas y pedidos.
+- Correos de pedidos con EmailJS.
+- `api/sitemap.js` genera `/sitemap.xml` a partir de los productos y eventos.
+- `middleware.js` agrega meta SEO para los bots.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1cyS-OxoEmNlLyPSBc0kosiYTAhzjdmYX
+## Trabajar en local
 
-## Run Locally
+```
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+Las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` van en `.env.local`, y ese archivo no se sube al repositorio.
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Los cambios de la base se guardan como archivos `.sql` en `scripts/` y se ejecutan en Supabase → SQL Editor.
