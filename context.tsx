@@ -362,7 +362,11 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
             description: e.description || '',
             distances: e.distances || [],
             image: e.image || '',
-            status: e.status || 'upcoming',
+            // La base deja muchos eventos en 'upcoming' aunque ya pasaron: se marcan como
+            // 'past' cuando terminó el día del evento (margen de 24 h).
+            status: e.status === 'past' || (e.date && new Date(e.date).getTime() + 86400000 < Date.now())
+              ? 'past'
+              : (e.status || 'upcoming'),
             isFeatured: e.is_featured,
             maxParticipants: e.max_participants,
             currentParticipants: e.current_participants,

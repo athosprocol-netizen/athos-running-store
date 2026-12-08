@@ -51,13 +51,13 @@ export const ZonaRunning = () => {
         
         {/* Links Naxos style integrating Athos store views */}
         <div className="hidden lg:flex items-center gap-8 font-medium text-sm">
-          <a href="/?view=home" className="hover:text-black transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-white pb-1">Inicio</a>
-          <a href="/?view=events" className="hover:text-black/70 transition-colors pb-1">Eventos</a>
-          <a href="/?view=shop" className="hover:text-black/70 transition-colors pb-1">Tienda</a>
-          <a href="/?view=size-guide" className="hover:text-black/70 transition-colors pb-1">Guía de Tallas</a>
-          <a href="/?view=support" className="hover:text-black/70 transition-colors pb-1">FAQ</a>
-          <a href="/?view=profile" className="hover:text-black/70 transition-colors pb-1">Mi Cuenta</a>
-          <a href="/?view=cart" className="hover:text-black/70 transition-colors pb-1">Carrito</a>
+          <a href="/" className="hover:text-black transition-colors relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-white pb-1">Inicio</a>
+          <a href="/eventos" className="hover:text-black/70 transition-colors pb-1">Eventos</a>
+          <a href="/tienda" className="hover:text-black/70 transition-colors pb-1">Tienda</a>
+          <a href="/guia-de-tallas" className="hover:text-black/70 transition-colors pb-1">Guía de Tallas</a>
+          <a href="/soporte" className="hover:text-black/70 transition-colors pb-1">FAQ</a>
+          <a href="/perfil" className="hover:text-black/70 transition-colors pb-1">Mi Cuenta</a>
+          <a href="/carrito" className="hover:text-black/70 transition-colors pb-1">Carrito</a>
           <button onClick={() => window.location.href = '/?view=shop'} className="hover:text-black/70"><Search size={20} /></button>
         </div>
       </nav>

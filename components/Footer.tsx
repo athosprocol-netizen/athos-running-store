@@ -175,11 +175,11 @@ export const Footer = () => {
 
                     {/* Bottom Bar */}
                     <div className="flex justify-between items-center text-xs font-bold text-gray-600 uppercase tracking-widest">
-                        <p>© 2026 ATHOS RUNNING. TODOS LOS DERECHOS RESERVADOS.</p>
+                        <p>© {new Date().getFullYear()} ATHOS RUNNING. TODOS LOS DERECHOS RESERVADOS.</p>
                         <div className="flex gap-6">
                             <span className="cursor-pointer hover:text-white transition-colors">Privacidad</span>
                             <span className="cursor-pointer hover:text-white transition-colors">Términos</span>
-                            <span className="cursor-pointer hover:text-white transition-colors">Mapa del Sitio</span>
+                            <a href="/sitemap.xml" target="_blank" rel="noopener" className="cursor-pointer hover:text-white transition-colors">Mapa del Sitio</a>
                         </div>
                     </div>
                 </div>
@@ -232,7 +232,7 @@ export const Footer = () => {
                     {/* Copyright */}
                     <div className="text-center">
                         <p className="text-xs font-bold text-gray-600 uppercase tracking-widest">
-                            © 2026 ATHOS Running.
+                            © {new Date().getFullYear()} ATHOS Running.
                         </p>
                         <p className="text-xs font-bold text-gray-700 uppercase tracking-widest mt-1 mb-6">
                             Cartago, Valle del Cauca
