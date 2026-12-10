@@ -1,10 +1,28 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
+import { useApp } from '../context';
+import { whatsappLink } from '../lib/whatsapp';
 
+// Mensaje prellenado según la página en la que está el visitante.
 export const WhatsAppButton = () => {
-    const phoneNumber = "573242674234";
-    const message = "Hola Athos, estoy interesado en sus productos y quisiera mas informacion.";
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    const { view, products, selectedProductId } = useApp();
+    const product = view === 'product'
+        ? products.find(p => p.id === selectedProductId || p.slug === selectedProductId)
+        : undefined;
+
+    let message = 'Hola ATHOS, estoy interesado en sus productos y quisiera más información.';
+    if (product) {
+        message = /medallero/i.test(product.name)
+            ? `Hola ATHOS, me interesa el ${product.name}. ¿Me ayudan a personalizarlo con mi nombre? ¿Cuánto tarda en llegar?`
+            : `Hola ATHOS, me interesa el producto "${product.name}". ¿Está disponible?`;
+    } else if (view === 'medalleros') {
+        message = 'Hola ATHOS, quiero un medallero personalizado. ¿Me ayudan a escoger el modelo?';
+    } else if (view === 'events' || view === 'event-detail') {
+        message = 'Hola ATHOS, quiero información sobre las próximas carreras.';
+    } else if (view === 'support') {
+        message = 'Hola ATHOS, tengo una consulta de soporte.';
+    }
+    const whatsappUrl = whatsappLink(message);
 
     return (
         <a

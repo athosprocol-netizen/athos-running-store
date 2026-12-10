@@ -21,6 +21,7 @@ import { OrganizerDashboard } from './views/OrganizerDashboard';
 import { SponsorEvent } from './views/SponsorEvent';
 import { ZonaRunning } from './views/ZonaRunning';
 import { Marcas } from './views/Marcas';
+import { Medalleros } from './views/Medalleros';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { Marquee } from './components/Marquee';
@@ -64,6 +65,7 @@ const MainContent = () => {
       admin: `Panel Admin | ${base}`,
       organizer: `Panel Organizador | ${base}`,
       'sponsor-event': `Patrocina tu Evento | ${base}`,
+      medalleros: `Medalleros Personalizados para Runners | ${base}`,
     };
 
     const descMap: Record<string, string> = {
@@ -74,6 +76,7 @@ const MainContent = () => {
       'zona-running': 'Zona Running: la app de ATHOS para corredores colombianos. Registra tus entrenamientos, sigue eventos y conecta con la comunidad runner.',
       support: 'Soporte, envíos, devoluciones y garantías en ATHOS Running Store. Resolvemos todas tus dudas.',
       'size-guide': 'Guía de tallas de calzado y ropa de running. Encuentra tu talla perfecta en ATHOS.',
+      medalleros: 'Medalleros personalizados impresos en 3D para colgar tus medallas de running. Con tu nombre, desde Cartago a toda Colombia. Envío gratis desde $120.000.',
     };
 
     // Helper: update or create a meta tag
@@ -118,6 +121,7 @@ const MainContent = () => {
     let pageUrl = `${siteUrl}/`;
     let eventSchema: object | null = null;
     let productSchema: object | null = null;
+    let listSchema: object | null = null;
 
     if (view === 'product' && selectedProductId) {
       const product = products.find(p => p.id === selectedProductId || p.slug === selectedProductId);
@@ -199,9 +203,34 @@ const MainContent = () => {
         'zona-running': '/zona-running', support: '/soporte',
         'size-guide': '/guia-de-tallas', cart: '/carrito', checkout: '/checkout',
         profile: '/perfil', auth: '/ingresar', admin: '/admin',
-        'sponsor-event': '/patrocinar-evento',
+        'sponsor-event': '/patrocinar-evento', medalleros: '/medalleros',
       };
       pageUrl = `${siteUrl}${urlMap[view] ?? '/'}`;
+      if (view === 'medalleros') {
+        const meds = products.filter(p => p.category === 'medalleros' || /medallero/i.test(p.name));
+        if (meds[0]?.image) pageImg = meds[0].image;
+        listSchema = {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Medalleros personalizados ATHOS',
+          url: pageUrl,
+          numberOfItems: meds.length,
+          itemListElement: meds.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'Product',
+              name: p.name,
+              image: p.image,
+              description: p.description || '',
+              url: `${siteUrl}/tienda/producto/${p.slug || p.id}`,
+              brand: { '@type': 'Brand', name: 'ATHOS Running' },
+              material: 'PLA impreso en 3D',
+              offers: { '@type': 'Offer', priceCurrency: 'COP', price: p.price, availability: 'https://schema.org/InStock' },
+            },
+          })),
+        };
+      }
     }
 
     // Apply all SEO tags
@@ -214,6 +243,7 @@ const MainContent = () => {
     setMeta('meta[property="og:description"]', 'content', pageDesc);
     setMeta('meta[property="og:image"]', 'content', pageImg);
     setMeta('meta[property="og:url"]', 'content', pageUrl);
+    setMeta('meta[property="og:locale"]', 'content', 'es_CO');
     setMeta('meta[property="og:type"]', 'content', view === 'product' ? 'product' : (view === 'event-detail' ? 'event' : 'website'));
 
     // Twitter Cards
@@ -226,6 +256,7 @@ const MainContent = () => {
     // Schema.org JSON-LD
     setJsonLd('schema-event', eventSchema);
     setJsonLd('schema-product', productSchema);
+    setJsonLd('schema-list', listSchema);
 
     // LocalBusiness schema (always present)
     setJsonLd('schema-local-business', {
@@ -236,6 +267,7 @@ const MainContent = () => {
       url: siteUrl,
       logo: defaultImg,
       email: 'athosrun.co@gmail.com',
+      telephone: '+57 310 439 2250',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Cartago',
@@ -328,6 +360,7 @@ const MainContent = () => {
       case 'sponsor-event': return <SponsorEvent />;
       case 'zona-running': return <ZonaRunning />;
       case 'marcas': return <Marcas />;
+      case 'medalleros': return <Medalleros />;
       default: return <Home />;
     }
   };

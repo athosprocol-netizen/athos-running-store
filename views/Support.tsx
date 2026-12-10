@@ -140,13 +140,13 @@ export const Support = () => {
                                 </div>
                                 <div>
                                     <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">WhatsApp</p>
-                                    <p className="text-lg font-bold">+57 324 267 4234</p>
+                                    <p className="text-lg font-bold">+57 310 439 2250</p>
                                 </div>
                             </div>
                         </div>
 
                         <a
-                            href="https://wa.me/573242674234?text=Hola%20Athos%2C%20tengo%20una%20consulta%20de%20soporte."
+                            href="https://wa.me/573104392250?text=Hola%20Athos%2C%20tengo%20una%20consulta%20de%20soporte."
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-10 w-full bg-white text-athos-black py-4 rounded-xl font-black uppercase tracking-widest hover:bg-athos-orange hover:text-white transition-all shadow-lg transform hover:-translate-y-1 block text-center relative z-10"

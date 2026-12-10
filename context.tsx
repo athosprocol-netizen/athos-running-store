@@ -211,6 +211,7 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
     if (path === '/actualizar-contrasena') return 'update-password';
     if (path === '/organizador') return 'organizer';
     if (path === '/patrocinar-evento') return 'sponsor-event';
+    if (path === '/medalleros') return 'medalleros';
 
     // Legacy English routes (backward compat — Vercel redirects handle these but keep as fallback)
     if (path.startsWith('/product/')) return 'product';
@@ -498,6 +499,7 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
       admin: '/admin',
       organizer: '/organizador',
       'sponsor-event': '/patrocinar-evento',
+      medalleros: '/medalleros',
     };
 
     let url: string;
@@ -731,6 +733,8 @@ export const AppProvider = ({ children }: PropsWithChildren) => {
         } else if (path.startsWith('/eventos/') && path.split('/').length >= 3 && path.split('/')[2]) {
           setSelectedEventId(path.split('/')[2] || null);
           _setView('event-detail');
+        } else if (path === '/medalleros') {
+          _setView('medalleros');
         } else {
           _setView('home');
         }
