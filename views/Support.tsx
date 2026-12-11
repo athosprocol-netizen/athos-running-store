@@ -11,11 +11,11 @@ export const Support = () => {
         },
         {
             question: "¿Cómo puedo realizar un cambio o devolución?",
-            answer: "Tienes 30 días calendario desde la entrega para solicitar cambios por talla o defectos de fábrica. El producto debe estar sin uso y con sus etiquetas originales. Escríbenos a soporte@athos.co para iniciar el proceso."
+            answer: "Tienes 30 días calendario desde la entrega para solicitar cambios por talla o defectos de fábrica. El producto debe estar sin uso y con sus etiquetas originales. Escríbenos a athosrun.co@gmail.com o al WhatsApp +57 310 439 2250 para iniciar el proceso."
         },
         {
             question: "¿Qué garantía tienen los productos?",
-            answer: "Todos nuestros productos cuentan con garantía de 90 días por defectos de fabricación (costuras, pegues, decoloración prematura). La garantía no cubre desgaste normal por uso o mal lavado."
+            answer: "Todos nuestros productos cuentan con garantía de 30 días por defectos de fabricación. Los medalleros se imprimen en 3D en PLA y se envían armados; si alguno llega con una falla de fabricación, lo reparamos o lo cambiamos. La garantía no cubre golpes, caídas ni desgaste normal por uso."
         },
         {
             question: "¿Hacen envíos internacionales?",
@@ -31,7 +31,7 @@ export const Support = () => {
         {
             icon: Truck,
             title: "Envíos y Entregas",
-            content: "Realizamos envíos asegurados a toda Colombia. El costo se calcula en el checkout según tu ubicación. Envío GRATIS por compras superiores a $300.000 COP."
+            content: "Realizamos envíos asegurados a toda Colombia. El envío cuesta $20.000 y es GRATIS en compras desde $120.000 COP."
         },
         {
             icon: ShieldCheck,
