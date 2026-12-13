@@ -30,7 +30,8 @@ export const Checkout = () => {
     const [proofFile, setProofFile] = useState<File | null>(null);
 
     const subtotal = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
-    const shippingFee = subtotal > 200000 ? 0 : 15000;
+    // Envío $20.000; gratis desde $120.000 (decisión del 9-dic-2026).
+    const shippingFee = subtotal >= 120000 ? 0 : 20000;
     const total = subtotal + shippingFee;
 
     // Validation Logic
@@ -340,7 +341,7 @@ export const Checkout = () => {
                                         value={shipping.phone}
                                         onChange={e => setShipping({ ...shipping, phone: e.target.value })}
                                         className={`w-full bg-gray-50 border-2 rounded-lg p-4 pl-12 font-bold text-sm focus:bg-white ${errors.phone ? 'border-red-500' : 'border-gray-200'}`}
-                                        placeholder="324 267 4234"
+                                        placeholder="310 439 2250"
                                     />
                                 </div>
                             </div>

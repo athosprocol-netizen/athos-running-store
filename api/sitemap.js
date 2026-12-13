@@ -11,6 +11,7 @@ const SITE_URL = 'https://www.athosrun.co';
 const STATIC_PAGES = [
   { loc: '/',                 changefreq: 'daily',   priority: '1.0' },
   { loc: '/tienda',           changefreq: 'daily',   priority: '0.9' },
+  { loc: '/medalleros',       changefreq: 'weekly',  priority: '0.9' },
   { loc: '/eventos',          changefreq: 'daily',   priority: '0.9' },
   { loc: '/marcas',           changefreq: 'monthly', priority: '0.7' },
   { loc: '/zona-running',     changefreq: 'weekly',  priority: '0.7' },

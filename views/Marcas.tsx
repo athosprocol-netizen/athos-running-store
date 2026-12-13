@@ -19,7 +19,7 @@ const BRANDS = [
   },
   {
     id: 'emedical',
-    name: 'E-Medical',
+    name: 'eMedical',
     logo: '/EMEDICAL LOGO.png',
     url: 'https://emedical.me/',
     color: 'from-emerald-50 to-teal-50'
@@ -42,8 +42,29 @@ const BRANDS = [
     id: 'cronista-del-asfalto',
     name: 'Cronista del Asfalto',
     logo: '/cronista-del-asfalto-logo.png',
-    url: 'https://www.youtube.com/@cronistadelasfalto', // canal de YouTube (aún no tiene página web)
+    url: 'https://cronista-del-asfalto.pages.dev',
     color: 'from-stone-200 to-emerald-50'
+  },
+  {
+    id: 'kasane',
+    name: 'Kasane',
+    logo: '/aliadas/kasane.webp',
+    url: 'https://kasane-3d.pages.dev',
+    color: 'from-orange-50 to-pink-50'
+  },
+  {
+    id: 'dralex',
+    name: 'Dralex',
+    logo: '/aliadas/dralex.webp',
+    url: 'https://dralex-musica.pages.dev',
+    color: 'from-yellow-50 to-amber-50'
+  },
+  {
+    id: 'kairo-studios',
+    name: 'KAIRO Studios',
+    logo: '/aliadas/kairo.webp',
+    url: 'https://kairo-studios.pages.dev',
+    color: 'from-violet-50 to-cyan-50'
   }
 ];
 
@@ -58,7 +79,7 @@ export const Marcas = () => {
     const originalDesc = metaDesc?.getAttribute('content');
     
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Conoce las marcas aliadas de ATHOS: Tanuki Den, Kimezu, E-Medical, Zona Running, KatePin y Cronista del Asfalto.');
+      metaDesc.setAttribute('content', 'Conoce las marcas aliadas de ATHOS: Tanuki Den, Kimezu, eMedical, Zona Running, KatePin, Cronista del Asfalto, Kasane, Dralex y KAIRO Studios.');
     }
 
     window.scrollTo(0, 0);
@@ -110,7 +131,7 @@ export const Marcas = () => {
                   <img 
                     src={brand.logo} 
                     alt={`${brand.name} Logo - Aliado de ATHOS`} 
-                    className="max-w-full max-h-[90px] md:max-h-[120px] object-contain transition-all duration-300 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]"
+                    className="max-w-full max-h-[90px] rounded-xl md:max-h-[120px] object-contain transition-all duration-300 group-hover:drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)]"
                   />
                 </div>
               </div>

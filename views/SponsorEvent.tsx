@@ -33,7 +33,7 @@ export const SponsorEvent = () => {
             eventName = 'cualquier evento futuro';
         }
         
-        const whatsappNumber = "573242674234";
+        const whatsappNumber = "573104392250";
         const messageText = `Hola, me gustaría patrocinar el evento ${eventName}. Soy ${formData.organization}. Mi nombre es ${formData.contactName}. Mensaje adicional: ${formData.message}`;
         
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(messageText)}`;

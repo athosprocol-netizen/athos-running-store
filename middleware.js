@@ -448,6 +448,71 @@ function generateProductHTML(product) {
 </html>`;
 }
 
+// ── Landing medalleros: /medalleros ──────────────────────────────────────────
+function generateMedallerosHTML(products = []) {
+  const pageUrl = `${SITE_URL}/medalleros`;
+  const pageTitle = 'Medalleros Personalizados para Runners | ATHOS Running Store';
+  const desc = 'Medalleros personalizados impresos en 3D para colgar tus medallas de running. Con tu nombre, desde Cartago a toda Colombia. Envío gratis desde $120.000.';
+  const img = products[0]?.image || `${SITE_URL}/logo.png`;
+
+  const listSchema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Medalleros personalizados ATHOS',
+    url: pageUrl,
+    numberOfItems: products.length,
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Product',
+        name: p.name,
+        image: p.image,
+        description: p.description || '',
+        url: `${SITE_URL}/tienda/producto/${p.slug || ''}`,
+        brand: { '@type': 'Brand', name: 'ATHOS Running' },
+        material: 'PLA impreso en 3D',
+        offers: { '@type': 'Offer', priceCurrency: 'COP', price: p.price, availability: 'https://schema.org/InStock' },
+      },
+    })),
+  }).replace(/</g, '\\u003c');
+
+  const items = products.map(p =>
+    `<li><a href="${SITE_URL}/tienda/producto/${escapeHtml(p.slug || '')}">${escapeHtml(p.name)}</a> – $${(p.price || 0).toLocaleString('es-CO')} COP</li>`
+  ).join('');
+
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${pageTitle}</title>
+  <meta name="description" content="${escapeHtml(desc)}" />
+  <link rel="canonical" href="${pageUrl}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+  <meta property="og:description" content="${escapeHtml(desc)}" />
+  <meta property="og:image" content="${escapeHtml(img)}" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta property="og:site_name" content="ATHOS Running Store" />
+  <meta property="og:locale" content="es_CO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(desc)}" />
+  <meta name="twitter:image" content="${escapeHtml(img)}" />
+  <script type="application/ld+json">${listSchema}</script>
+</head>
+<body>
+  <main style="font-family:sans-serif;max-width:900px;margin:40px auto;padding:0 20px">
+    <h1>Medalleros personalizados</h1>
+    <p style="line-height:1.7;color:#333">${escapeHtml(desc)} Elaboración en una semana aprox. Garantía de 30 días. Pedidos por WhatsApp +57 310 439 2250.</p>
+    <ul style="line-height:2">${items}</ul>
+  </main>
+  <script>window.location.replace("${pageUrl}");</script>
+</body>
+</html>`;
+}
+
 function botResponse(html) {
   return new Response(html, {
     status: 200,
@@ -502,6 +567,12 @@ export default async function middleware(request) {
       return botResponse(generateShopHTML(products || []));
     }
 
+    // ── Landing medalleros: /medalleros ────────────────────────────────────
+    if (pathname === '/medalleros') {
+      const products = await fetchSupabase('products?select=slug,name,price,image,description&category=eq.medalleros&order=price.desc&limit=50');
+      return botResponse(generateMedallerosHTML(products || []));
+    }
+
     // ── Product detail: /tienda/producto/[slug] ────────────────────────────
     if (pathname.startsWith('/tienda/producto/')) {
       const parts = pathname.split('/').filter(Boolean);
@@ -522,5 +593,5 @@ export default async function middleware(request) {
 
 export const config = {
   // Run on all key SEO pages
-  matcher: ['/', '/eventos', '/eventos/:slug*', '/tienda', '/tienda/producto/:slug*'],
+  matcher: ['/', '/eventos', '/eventos/:slug*', '/tienda', '/tienda/producto/:slug*', '/medalleros'],
 };

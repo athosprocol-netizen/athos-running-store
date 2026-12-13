@@ -362,7 +362,7 @@ export const ProductDetail = () => {
                     {/* Stock & Shipping Info */}
                     <div className="flex items-center gap-4 mb-6 text-xs text-gray-500 font-medium">
                         <StockIndicator stock={product.stock} />
-                        <span className="flex items-center gap-1"><Truck size={12} /> Envío Gratis +$200k</span>
+                        <span className="flex items-center gap-1"><Truck size={12} /> Envío gratis desde $120.000</span>
                         <span className="flex items-center gap-1"><ShieldCheck size={12} /> Garantía 30 días</span>
                     </div>
 
