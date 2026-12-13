@@ -2,9 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useApp } from '../context';
 import { Calendar, MapPin, Search, ChevronRight } from 'lucide-react';
 
+const EVENTS_PER_PAGE = 12;
+
 export const EventsDirectory = () => {
     const { events, selectEvent } = useApp();
     const [searchTerm, setSearchTerm] = useState('');
+    const [visibleCount, setVisibleCount] = useState(EVENTS_PER_PAGE);
 
     const matchesSearch = (event: any, term: string) => {
         if (!term.trim()) return true;
@@ -20,10 +23,11 @@ export const EventsDirectory = () => {
         return new Date(dateString).getTime() >= today.getTime();
     };
 
-    const upcomingEvents = events
+    const allUpcomingEvents = events
         .filter(e => isFutureEvent(e.date) && matchesSearch(e, searchTerm))
-        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
-        .slice(0, 5);
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    const upcomingEvents = allUpcomingEvents.slice(0, visibleCount);
+    const remainingEvents = allUpcomingEvents.length - upcomingEvents.length;
 
     const pastEvents = events
         .filter(e => !isFutureEvent(e.date) && matchesSearch(e, searchTerm))
@@ -105,7 +109,7 @@ export const EventsDirectory = () => {
                         placeholder="Buscar carrera o ciudad..."
                         className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white border border-gray-200 text-sm font-bold text-athos-black focus:ring-2 focus:ring-athos-orange/20 shadow-sm"
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => { setSearchTerm(e.target.value); setVisibleCount(EVENTS_PER_PAGE); }}
                     />
                 </div>
             </div>
@@ -308,6 +312,7 @@ export const EventsDirectory = () => {
                 </div>
 
                 {upcomingEvents.length > 0 ? (
+                    <>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {upcomingEvents.map(event => (
                             <div
@@ -359,6 +364,21 @@ export const EventsDirectory = () => {
                             </div>
                         ))}
                     </div>
+                    <div className="mt-10 text-center">
+                        <p className="text-gray-500 text-sm font-bold mb-4" aria-live="polite">
+                            Mostrando {upcomingEvents.length} de {allUpcomingEvents.length} carreras
+                        </p>
+                        {remainingEvents > 0 && (
+                            <button
+                                type="button"
+                                onClick={() => setVisibleCount(count => count + EVENTS_PER_PAGE)}
+                                className="bg-athos-black text-white text-sm font-black uppercase tracking-wider px-8 py-4 rounded-xl hover:bg-athos-orange transition-colors"
+                            >
+                                Ver más carreras
+                            </button>
+                        )}
+                    </div>
+                    </>
                 ) : (
                     <div className="text-center py-20 bg-gray-50 rounded-3xl border border-dashed border-gray-300">
                         <Calendar size={48} className="mx-auto text-gray-300 mb-4" />
