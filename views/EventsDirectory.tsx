@@ -324,13 +324,14 @@ export const EventsDirectory = () => {
                                     className="h-64 overflow-hidden relative bg-gray-100"
                                     style={event.gradientColors ? { background: `linear-gradient(135deg, ${event.gradientColors.join(', ')})` } : {}}
                                 >
-                                    <div className="absolute inset-0 bg-gradient-to-t from-athos-black/90 via-athos-black/20 to-transparent z-10" />
+                                    {/* Sombra solo abajo, para leer el título sin opacar la imagen */}
+                                    <div className="absolute inset-0 z-10" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 22%, rgba(0,0,0,0) 50%)' }} />
                                     {event.isFeatured && (
                                         <span className="absolute top-4 left-4 z-20 bg-athos-orange text-white text-[10px] font-black uppercase px-3 py-1.5 rounded-lg shadow-lg">
                                             Destacado
                                         </span>
                                     )}
-                                    <img src={event.image || '/imagen_bordes_difuminados.webp'} alt={event.title} loading="lazy" width="800" height="600" className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ${event.gradientColors ? 'mix-blend-overlay opacity-80' : ''}`} style={{ maskImage: 'radial-gradient(ellipse 90% 90% at 50% 50%, black 50%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 90% 90% at 50% 50%, black 50%, transparent 100%)' }} />
+                                    <img src={event.image || '/imagen_bordes_difuminados.webp'} alt={event.title} loading="lazy" width="800" height="600" className={`w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ${!event.image && event.gradientColors ? 'mix-blend-overlay opacity-80' : ''}`} />
                                     <div className="absolute bottom-4 left-4 z-20">
                                         <h3 className="text-white text-2xl font-black italic tracking-tight">{event.title}</h3>
                                     </div>
